@@ -2,10 +2,16 @@
 (function () {
   'use strict';
 
-  // Desktop download. Empty until the first desktop release; set it to
-  // 'https://download.bookplayer.app/desktop' to turn the "Coming soon" button
-  // and the phone hero's "Mac, Windows and Linux" into links.
-  var DESKTOP_URL = '';
+  // Desktop download. It redirects to the right file by user agent, so it's the button's link until a
+  // platform is picked in the menu, and the phone hero's "Mac, Windows and Linux" link.
+  // Empty brings back the "Coming soon" button.
+  var DESKTOP_URL = 'https://download.bookplayer.app/desktop';
+  // The file for a platform picked in the menu.
+  var DESKTOP_FILES = {
+    mac: DESKTOP_URL + '/BookPlayer.dmg',
+    windows: DESKTOP_URL + '/BookPlayer-setup.exe',
+    linux: DESKTOP_URL + '/BookPlayer.AppImage'
+  };
 
   var root = document.documentElement;
   var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
@@ -61,6 +67,7 @@
   var menu = split.querySelector('.platforms');
   var label = split.querySelector('[data-platform-label]');
   var picks = menu.querySelectorAll('[data-platform]');
+  var download = document.getElementById('desktop-download');
 
   function detectPlatform() {
     var ua = navigator.userAgent || '';
@@ -69,19 +76,21 @@
     return 'mac';
   }
 
-  function setPlatform(id) {
+  // `picked` is true when the visitor chose it in the menu; then the button links to that platform's file.
+  function setPlatform(id, picked) {
     picks.forEach(function (b) {
       var on = b.getAttribute('data-platform') === id;
       if (on) { b.setAttribute('aria-current', 'true'); label.textContent = b.firstElementChild.textContent; }
       else b.removeAttribute('aria-current');
     });
+    if (picked && DESKTOP_URL) download.href = DESKTOP_FILES[id];
   }
 
   var setMenu = dropdown(split, toggle, menu);
   setPlatform(detectPlatform());
   picks.forEach(function (b) {
     b.addEventListener('click', function () {
-      setPlatform(b.getAttribute('data-platform'));
+      setPlatform(b.getAttribute('data-platform'), true);
       setMenu(false);
       toggle.focus();
     });

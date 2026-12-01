@@ -143,6 +143,9 @@ html:not(.is-android) .only-android, .is-android .only-ios { display: none; }
 .platforms button[aria-current="true"] { background: #e7f1f9; }
 .platforms button span + span { font-size: 13px; font-weight: 500; color: #5f5e64; }
 .dl-alt { font-size: 16px; color: #fff; }
+/* Code-signing credit under the desktop download: small, like the hero's other notes */
+.dl-note { max-width: 520px; font-size: 13px; line-height: 1.5; color: #fff; }
+.note-link { color: #fff; text-underline-offset: 2px; }
 .hero-link { color: #fff; font-weight: 600; text-underline-offset: 3px; }
 
 .on-phone { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 10px; padding-top: 4px; }
