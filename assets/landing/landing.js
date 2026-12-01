@@ -12,6 +12,9 @@
     windows: DESKTOP_URL + '/BookPlayer-setup.exe',
     linux: DESKTOP_URL + '/BookPlayer.AppImage'
   };
+  // Platforms not released yet: the button shows "Coming soon" and doesn't link anywhere.
+  // Remove one from here once its build is out.
+  var COMING_SOON = { windows: true };
 
   var root = document.documentElement;
   var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
@@ -24,7 +27,6 @@
     link.className = main.className;
     link.id = main.id;
     link.href = DESKTOP_URL;
-    main.querySelector('.soon').remove();
     while (main.firstChild) link.appendChild(main.firstChild);
     main.replaceWith(link);
 
@@ -68,6 +70,9 @@
   var label = split.querySelector('[data-platform-label]');
   var picks = menu.querySelectorAll('[data-platform]');
   var download = document.getElementById('desktop-download');
+  var soonPill = download.querySelector('.soon');
+  // The SignPath credit is about the Windows build, so it shows only while Windows is selected.
+  var signNote = document.querySelector('.dl-note');
 
   function detectPlatform() {
     var ua = navigator.userAgent || '';
@@ -83,7 +88,23 @@
       if (on) { b.setAttribute('aria-current', 'true'); label.textContent = b.firstElementChild.textContent; }
       else b.removeAttribute('aria-current');
     });
-    if (picked && DESKTOP_URL) download.href = DESKTOP_FILES[id];
+    if (DESKTOP_URL) {
+      var soon = !!COMING_SOON[id];
+      if (soon) {
+        // No href, so it isn't a link; tabindex and role keep it reachable and announced as unavailable.
+        download.removeAttribute('href');
+        download.setAttribute('aria-disabled', 'true');
+        download.setAttribute('role', 'link');
+        download.tabIndex = 0;
+      } else {
+        download.href = picked ? DESKTOP_FILES[id] : DESKTOP_URL;
+        download.removeAttribute('aria-disabled');
+        download.removeAttribute('role');
+        download.removeAttribute('tabindex');
+      }
+      soonPill.hidden = !soon;
+    }
+    signNote.hidden = id !== 'windows';
   }
 
   var setMenu = dropdown(split, toggle, menu);
