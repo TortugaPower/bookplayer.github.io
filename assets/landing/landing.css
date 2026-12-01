@@ -126,6 +126,7 @@ html:not(.is-android) .only-android, .is-android .only-ios { display: none; }
   flex: none; padding: 4px 9px; border-radius: 999px; background: #e7f1f9; color: #2969a3;
   font-size: 12px; font-weight: 600; letter-spacing: 0; line-height: 1.2;
 }
+.soon[hidden] { display: none; }
 .split-toggle {
   width: 54px; flex: none; border: 0; border-left: 1px solid #cce1f4; border-radius: 0 14px 14px 0;
   background: #fff; color: #2969a3; cursor: pointer; display: grid; place-items: center;
@@ -145,6 +146,7 @@ html:not(.is-android) .only-android, .is-android .only-ios { display: none; }
 .dl-alt { font-size: 16px; color: #fff; }
 /* Code-signing credit under the desktop download: small, like the hero's other notes */
 .dl-note { max-width: 520px; font-size: 13px; line-height: 1.5; color: #fff; }
+.dl-note.is-off { visibility: hidden; }
 .note-link { color: #fff; text-underline-offset: 2px; }
 .hero-link { color: #fff; font-weight: 600; text-underline-offset: 3px; }
 
@@ -364,8 +366,9 @@ html:not(.is-android) .only-android, .is-android .only-ios { display: none; }
   /* Full-width buttons */
   .split { align-self: stretch; }
   .split-main {
-    flex: 1 1 auto; min-width: 0; justify-content: center; flex-wrap: wrap; row-gap: 6px;
-    min-height: 58px; padding: 8px 14px; font-size: 19px; border-radius: 14px 0 0 14px;
+    /* The pill wraps under the label here; tight spacing keeps both lines within the usual 58px, so nothing below moves */
+    flex: 1 1 auto; min-width: 0; justify-content: center; flex-wrap: wrap; row-gap: 2px;
+    min-height: 58px; padding: 4px 14px; font-size: 19px; border-radius: 14px 0 0 14px;
   }
   .split-main svg { width: 22px; height: 22px; }
   .on-phone { padding-top: 0; }
