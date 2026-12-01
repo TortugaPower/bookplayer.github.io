@@ -3,8 +3,7 @@
   'use strict';
 
   // Desktop download. It redirects to the right file by user agent, so it's the button's link until a
-  // platform is picked in the menu, and the phone hero's "Mac, Windows and Linux" link.
-  // Empty brings back the "Coming soon" button.
+  // platform is picked in the menu. Empty brings back the "Coming soon" button.
   var DESKTOP_URL = 'https://download.bookplayer.app/desktop';
   // The file for a platform picked in the menu.
   var DESKTOP_FILES = {
@@ -30,12 +29,9 @@
     while (main.firstChild) link.appendChild(main.firstChild);
     main.replaceWith(link);
 
-    var soon = document.getElementById('desktop-soon');
-    var soonLink = document.createElement('a');
-    soonLink.className = 'hero-link';
-    soonLink.href = DESKTOP_URL;
-    soonLink.textContent = 'Mac, Windows and Linux';
-    soon.replaceWith(soonLink);
+    // The phone hero says which computers have it. Plain text, not a link: on a phone, the download
+    // address sends visitors to the app stores.
+    document.getElementById('desktop-soon').innerHTML = '<b>Mac and Linux</b> (Windows coming soon)';
   }
 
   /* ---------- Dropdowns: the platform menu and the GitHub menu ---------- */
