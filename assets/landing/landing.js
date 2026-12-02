@@ -67,9 +67,6 @@
   var picks = menu.querySelectorAll('[data-platform]');
   var download = document.getElementById('desktop-download');
   var soonPill = download.querySelector('.soon');
-  // The SignPath credit is about the Windows build, so it shows only while Windows is selected.
-  // It keeps its space when hidden, so switching platforms doesn't move the rest of the hero.
-  var signNote = document.querySelector('.dl-note');
 
   function detectPlatform() {
     var ua = navigator.userAgent || '';
@@ -101,7 +98,6 @@
       }
       soonPill.hidden = !soon;
     }
-    signNote.classList.toggle('is-off', id !== 'windows');
   }
 
   var setMenu = dropdown(split, toggle, menu);
