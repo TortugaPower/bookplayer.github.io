@@ -30,8 +30,9 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;display=swap">
-<link rel="stylesheet" href="/assets/landing/landing.css">
-<script src="/assets/landing/landing.js" defer></script>
+<!-- Bump ?v= whenever landing.css or landing.js changes, so browsers don't pair new HTML with a cached old file -->
+<link rel="stylesheet" href="/assets/landing/landing.css?v=4">
+<script src="/assets/landing/landing.js?v=4" defer></script>
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -81,7 +82,7 @@
         <div class="dl-desktop">
           <div class="dl-block">
             <div class="split" data-platforms>
-              <!-- Disabled until the first desktop release: see DESKTOP_URL in /assets/landing/landing.js -->
+              <!-- Becomes a link to the desktop download from landing.js (DESKTOP_URL); without JS it stays "Coming soon" -->
               <button type="button" class="split-main" id="desktop-download" aria-disabled="true">
                 <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-download"/></svg>
                 <span>Download for <span data-platform-label>macOS</span></span>
@@ -92,11 +93,12 @@
               </button>
               <ul class="platforms" id="platform-menu" aria-label="Platforms" hidden>
                 <li><button type="button" data-platform="mac" aria-current="true"><span>macOS</span><span>Apple silicon and Intel</span></button></li>
-                <li><button type="button" data-platform="windows"><span>Windows</span><span>Installer (.exe)</span></button></li>
+                <li><button type="button" data-platform="windows"><span>Windows</span><span>Coming soon</span></button></li>
                 <li><button type="button" data-platform="linux"><span>Linux</span><span>AppImage</span></button></li>
               </ul>
             </div>
             <p class="dl-alt">Or <a class="hero-link" href="https://web.bookplayer.app">use it in your browser</a>, nothing to install.</p>
+            <p class="dl-note is-off">Windows builds are signed for free by <a class="note-link" href="https://signpath.io">SignPath.io</a>, certificate by <a class="note-link" href="https://signpath.org">SignPath Foundation</a>.</p>
           </div>
 
           <!-- The phone apps, quieter: outline buttons -->

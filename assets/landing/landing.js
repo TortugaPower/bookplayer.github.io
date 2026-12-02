@@ -2,10 +2,18 @@
 (function () {
   'use strict';
 
-  // Desktop download. Empty until the first desktop release; set it to
-  // 'https://download.bookplayer.app/desktop' to turn the "Coming soon" button
-  // and the phone hero's "Mac, Windows and Linux" into links.
-  var DESKTOP_URL = '';
+  // Desktop download. It redirects to the right file by user agent, so it's the button's link until a
+  // platform is picked in the menu. Empty brings back the "Coming soon" button.
+  var DESKTOP_URL = 'https://download.bookplayer.app/desktop';
+  // The file for a platform picked in the menu.
+  var DESKTOP_FILES = {
+    mac: DESKTOP_URL + '/BookPlayer.dmg',
+    windows: DESKTOP_URL + '/BookPlayer-setup.exe',
+    linux: DESKTOP_URL + '/BookPlayer.AppImage'
+  };
+  // Platforms not released yet: the button shows "Coming soon" and doesn't link anywhere.
+  // Remove one from here once its build is out.
+  var COMING_SOON = { windows: true };
 
   var root = document.documentElement;
   var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
@@ -18,16 +26,12 @@
     link.className = main.className;
     link.id = main.id;
     link.href = DESKTOP_URL;
-    main.querySelector('.soon').remove();
     while (main.firstChild) link.appendChild(main.firstChild);
     main.replaceWith(link);
 
-    var soon = document.getElementById('desktop-soon');
-    var soonLink = document.createElement('a');
-    soonLink.className = 'hero-link';
-    soonLink.href = DESKTOP_URL;
-    soonLink.textContent = 'Mac, Windows and Linux';
-    soon.replaceWith(soonLink);
+    // The phone hero says which computers have it. Plain text, not a link: on a phone, the download
+    // address sends visitors to the app stores.
+    document.getElementById('desktop-soon').innerHTML = '<b>Mac and Linux</b> (Windows coming soon)';
   }
 
   /* ---------- Dropdowns: the platform menu and the GitHub menu ---------- */
@@ -61,6 +65,11 @@
   var menu = split.querySelector('.platforms');
   var label = split.querySelector('[data-platform-label]');
   var picks = menu.querySelectorAll('[data-platform]');
+  var download = document.getElementById('desktop-download');
+  var soonPill = download.querySelector('.soon');
+  // The SignPath credit is about the Windows build, so it shows only while Windows is selected.
+  // It keeps its space when hidden, so switching platforms doesn't move the rest of the hero.
+  var signNote = document.querySelector('.dl-note');
 
   function detectPlatform() {
     var ua = navigator.userAgent || '';
@@ -69,19 +78,37 @@
     return 'mac';
   }
 
-  function setPlatform(id) {
+  // `picked` is true when the visitor chose it in the menu; then the button links to that platform's file.
+  function setPlatform(id, picked) {
     picks.forEach(function (b) {
       var on = b.getAttribute('data-platform') === id;
       if (on) { b.setAttribute('aria-current', 'true'); label.textContent = b.firstElementChild.textContent; }
       else b.removeAttribute('aria-current');
     });
+    if (DESKTOP_URL) {
+      var soon = !!COMING_SOON[id];
+      if (soon) {
+        // No href, so it isn't a link; tabindex and role keep it reachable and announced as unavailable.
+        download.removeAttribute('href');
+        download.setAttribute('aria-disabled', 'true');
+        download.setAttribute('role', 'link');
+        download.tabIndex = 0;
+      } else {
+        download.href = picked ? DESKTOP_FILES[id] : DESKTOP_URL;
+        download.removeAttribute('aria-disabled');
+        download.removeAttribute('role');
+        download.removeAttribute('tabindex');
+      }
+      soonPill.hidden = !soon;
+    }
+    signNote.classList.toggle('is-off', id !== 'windows');
   }
 
   var setMenu = dropdown(split, toggle, menu);
   setPlatform(detectPlatform());
   picks.forEach(function (b) {
     b.addEventListener('click', function () {
-      setPlatform(b.getAttribute('data-platform'));
+      setPlatform(b.getAttribute('data-platform'), true);
       setMenu(false);
       toggle.focus();
     });
