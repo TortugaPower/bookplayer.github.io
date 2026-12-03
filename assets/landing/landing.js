@@ -2,18 +2,20 @@
 (function () {
   'use strict';
 
-  // Desktop download. It redirects to the right file by user agent, so it's the button's link until a
-  // platform is picked in the menu. Empty brings back the "Coming soon" button.
+  // Desktop download. It redirects to the right file by user agent, so it's the button's link on Mac and
+  // Linux until a platform is picked in the menu. Empty brings back the "Coming soon" button.
   var DESKTOP_URL = 'https://download.bookplayer.app/desktop';
-  // The file for a platform picked in the menu.
+  // Where each platform's download is, once it's picked in the menu. Windows is through the Microsoft
+  // Store, so the button always links there for Windows, picked or not. `mode=direct` opens the Store app
+  // on Windows; without the app, or on another computer, it's the Store's web page.
   var DESKTOP_FILES = {
     mac: DESKTOP_URL + '/BookPlayer.dmg',
-    windows: DESKTOP_URL + '/BookPlayer-setup.exe',
+    windows: 'https://apps.microsoft.com/detail/9nqjvd09jmps?mode=direct',
     linux: DESKTOP_URL + '/BookPlayer.AppImage'
   };
   // Platforms not released yet: the button shows "Coming soon" and doesn't link anywhere.
   // Remove one from here once its build is out.
-  var COMING_SOON = { windows: true };
+  var COMING_SOON = {};
 
   var root = document.documentElement;
   var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
@@ -31,7 +33,7 @@
 
     // The phone hero says which computers have it. Plain text, not a link: on a phone, the download
     // address sends visitors to the app stores.
-    document.getElementById('desktop-soon').innerHTML = '<b>Mac and Linux</b> (Windows coming soon)';
+    document.getElementById('desktop-soon').innerHTML = '<b>Mac, Windows and Linux</b> on your computer';
   }
 
   /* ---------- Dropdowns: the platform menu and the GitHub menu ---------- */
@@ -91,7 +93,7 @@
         download.setAttribute('role', 'link');
         download.tabIndex = 0;
       } else {
-        download.href = picked ? DESKTOP_FILES[id] : DESKTOP_URL;
+        download.href = picked || id === 'windows' ? DESKTOP_FILES[id] : DESKTOP_URL;
         download.removeAttribute('aria-disabled');
         download.removeAttribute('role');
         download.removeAttribute('tabindex');
