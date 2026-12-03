@@ -94,6 +94,10 @@
         download.tabIndex = 0;
       } else {
         download.href = picked || id === 'windows' ? DESKTOP_FILES[id] : DESKTOP_URL;
+        // The Store is a web page, so it opens in a new tab and this one stays open. The files
+        // download from this tab, which doesn't leave the page.
+        if (id === 'windows') { download.target = '_blank'; download.rel = 'noopener'; }
+        else { download.removeAttribute('target'); download.removeAttribute('rel'); }
         download.removeAttribute('aria-disabled');
         download.removeAttribute('role');
         download.removeAttribute('tabindex');
