@@ -50,6 +50,8 @@ Yes, you can delete your account from within the Account screen inside the app, 
 - The files and covers you uploaded are removed within 90 days of the deletion.
 - We keep the purchase records described above, including the email address and name when they are part of them. We also keep the account's own entry, without your email address, so that it stays closed.
 - Error logs and backups can still mention you for a while. They expire on their own within 90 days.
+- Crash reports are kept by Sentry for up to 90 days. They can include the names of your books, the addresses of your media servers, the identifier of your account and, for some older accounts, your email address.
+- Messages you sent to our support are not deleted with your account. You can ask us to delete them too.
 
 Deleting your account does not cancel your subscription. Please cancel it first: in the store where you bought it, or from Manage billing in the desktop app or the web app.
 
