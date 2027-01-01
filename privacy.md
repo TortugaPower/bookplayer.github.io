@@ -25,7 +25,7 @@ If you choose to purchase a subscription to BookPlayer, we do the following:
 - In the desktop app and the web app, card payments are processed by [Stripe](https://stripe.com) through RevenueCat, and your email address is part of the purchase. For more details, please see their [privacy policy](https://stripe.com/privacy).
 - We keep a record of your purchases, renewals and cancellations: the product, the price, the dates, your country and the identifier of your account. These records can also include your email address and your name.
 - We will store your library data in our servers, including book progress (total listened time also), and bookmarks that have been added or created inside the app. With BookPlayer Pro, that includes the files and their covers.
-- We store your settings, and the media servers (Jellyfin and AudiobookShelf) you connect in the iOS and Android apps, so that your other devices have them too: each server's address, its name and your username there. We never store the passwords of those servers.
+- We store your settings, and the media servers (Jellyfin and Audiobookshelf) you connect in the iOS and Android apps, so that your other devices have them too: each server's address, its name and your username there. We never store the passwords of those servers.
 
 ## How do you use my information?
 
@@ -48,7 +48,7 @@ Yes, you can delete your account from within the Account screen inside the app, 
 - When you delete it in the app, your account is closed at once, on all your devices. If you write to us, we close it within 30 days. We will then retain your data for a 7-day period in case you decide to contact us via [support@bookplayer.app](mailto:support@bookplayer.app) and revert your decision.
 - After those 7 days we erase your email address, your ways of signing in, your library data, your settings and the media servers you connected.
 - The files and covers you uploaded are removed within 90 days of the deletion.
-- We keep the purchase records described above, including the email address and name when they are part of them. We also keep the account's own entry, without your email address, so that it stays closed.
+- We keep the purchase records described above, including the email address and name when they are part of them. We also keep the account's own entry, without your email address, so that it stays closed: its identifiers (including the one Apple or Google gives us for you), its dates and a few technical entries. For some older accounts it includes a one-way code made from the email address, which we need to find your uploaded files and remove them.
 - Error logs and backups can still mention you for a while. They expire on their own within 90 days.
 - Crash reports are kept by Sentry for up to 90 days. They can include the names of your books, the addresses of your media servers, the identifier of your account and, for some older accounts, your email address.
 - Messages you sent to our support are not deleted with your account. You can ask us to delete them too.
